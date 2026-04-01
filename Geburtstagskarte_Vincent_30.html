@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 30th Birthday Vincent – Star Wars Edition</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap');
+
+  :root {
+    --bg-deep: #060b18;
+    --bg-dark: #0c1225;
+    --cyan: #00d4ff;
+    --cyan-dim: #0088aa;
+    --gold: #ffd700;
+    --gold-warm: #ffb800;
+    --gold-soft: #ffe58a;
+    --saber-blue: #4fc3f7;
+    --saber-green: #69f0ae;
+    --white-soft: #d0d8e8;
+    --white-dim: #8899bb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    background: var(--bg-deep);
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD ── */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #e8e8ff;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    0% { opacity: var(--min-o); transform: scale(1); }
+    100% { opacity: var(--max-o); transform: scale(1.3); }
+  }
+
+  /* ── PAGE SECTIONS ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    padding: 40px 20px;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(0, 212, 255, 0.08);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  /* Corner accents */
+  .corner {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .corner::before, .corner::after {
+    content: '';
+    position: absolute;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan), 0 0 20px rgba(0,212,255,0.3);
+  }
+  .corner::before { width: 45px; height: 1.5px; }
+  .corner::after { width: 1.5px; height: 45px; }
+  .corner.tl { top: 20px; left: 20px; }
+  .corner.tl::before { top: 0; left: 0; }
+  .corner.tl::after { top: 0; left: 0; }
+  .corner.tr { top: 20px; right: 20px; }
+  .corner.tr::before { top: 0; right: 0; }
+  .corner.tr::after { top: 0; right: 0; }
+  .corner.bl { bottom: 20px; left: 20px; }
+  .corner.bl::before { bottom: 0; left: 0; }
+  .corner.bl::after { bottom: 0; left: 0; }
+  .corner.br { bottom: 20px; right: 20px; }
+  .corner.br::before { bottom: 0; right: 0; }
+  .corner.br::after { bottom: 0; right: 0; }
+  .corner .dot {
+    position: absolute;
+    width: 5px; height: 5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--cyan), 0 0 25px rgba(0,212,255,0.5);
+  }
+  .corner.tl .dot { top: -2px; left: -2px; }
+  .corner.tr .dot { top: -2px; right: -2px; }
+  .corner.bl .dot { bottom: -2px; left: -2px; }
+  .corner.br .dot { bottom: -2px; right: -2px; }
+
+  /* ── PAGE 1: COVER ── */
+  .cover-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .glow-blue { width: 400px; height: 400px; background: #0066ff; top: 15%; left: 5%; }
+  .glow-green { width: 350px; height: 350px; background: #00ff66; top: 25%; right: 5%; }
+  .glow-gold { width: 300px; height: 300px; background: #ffaa00; bottom: 25%; left: 30%; }
+
+  .crawl-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.55rem, 1.5vw, 0.75rem);
+    letter-spacing: 0.4em;
+    color: rgba(0, 212, 255, 0.5);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: fadeSlideDown 1.5s ease-out both;
+  }
+
+  .divider {
+    width: 300px;
+    max-width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.4), transparent);
+    margin: 8px auto;
+    position: relative;
+  }
+  .divider .diamond {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    box-shadow: 0 0 6px var(--cyan);
+  }
+
+  /* Lightsabers */
+  .sabers-container {
+    position: relative;
+    width: 340px;
+    height: 380px;
+    margin: -10px 0 -20px;
+  }
+  .saber {
+    position: absolute;
+    bottom: 0;
+    transform-origin: bottom center;
+  }
+  .saber-left { left: 70px; transform: rotate(15deg); }
+  .saber-right { right: 70px; transform: rotate(-15deg); }
+
+  .saber-hilt {
+    width: 10px;
+    height: 36px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #888, #555);
+    border-radius: 2px;
+    position: relative;
+  }
+  .saber-hilt::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: -1px;
+    width: 12px; height: 3px;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+  .saber-hilt::after {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px;
+    width: 14px; height: 5px;
+    border-radius: 2px;
+  }
+  .saber-left .saber-hilt::after { background: rgba(79, 195, 247, 0.6); }
+  .saber-right .saber-hilt::after { background: rgba(105, 240, 174, 0.6); }
+
+  .saber-blade {
+    width: 6px;
+    height: 280px;
+    margin: 0 auto 0;
+    border-radius: 3px 3px 2px 2px;
+    position: relative;
+    animation: saberPulse 2s ease-in-out infinite alternate;
+  }
+  .saber-left .saber-blade {
+    background: rgba(79, 195, 247, 0.8);
+    box-shadow: 0 0 8px var(--saber-blue), 0 0 20px var(--saber-blue),
+                0 0 40px rgba(79,195,247,0.4), 0 0 80px rgba(79,195,247,0.2);
+  }
+  .saber-right .saber-blade {
+    background: rgba(105, 240, 174, 0.8);
+    box-shadow: 0 0 8px var(--saber-green), 0 0 20px var(--saber-green),
+                0 0 40px rgba(105,240,174,0.4), 0 0 80px rgba(105,240,174,0.2);
+  }
+  .saber-blade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 2px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.85);
+    border-radius: 1px;
+  }
+  @keyframes saberPulse {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.15); }
+  }
+
+  /* Big 30 */
+  .big-number {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(100px, 22vw, 170px);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow:
+      0 0 20px rgba(255,215,0,0.5),
+      0 0 40px rgba(255,215,0,0.3),
+      0 0 80px rgba(255,215,0,0.15);
+    z-index: 2;
+    animation: numberGlow 3s ease-in-out infinite alternate;
+    line-height: 1;
+  }
+  @keyframes numberGlow {
+    0% { text-shadow: 0 0 20px rgba(255,215,0,0.4), 0 0 40px rgba(255,215,0,0.2); }
+    100% { text-shadow: 0 0 30px rgba(255,215,0,0.6), 0 0 60px rgba(255,215,0,0.3), 0 0 100px rgba(255,215,0,0.15); }
+  }
+
+  .jahre {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+    letter-spacing: 0.5em;
+    color: var(--gold-soft);
+    margin-top: -10px;
+    animation: fadeSlideUp 1.8s ease-out 0.3s both;
+  }
+
+  .jedi-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(0,212,255,0.5), 0 0 30px rgba(0,212,255,0.2);
+    margin: 12px 0;
+    animation: fadeSlideUp 1.8s ease-out 0.6s both;
+  }
+
+  .tagline {
+    font-style: italic;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--white-soft);
+    line-height: 1.7;
+    text-align: center;
+    animation: fadeSlideUp 1.8s ease-out 0.9s both;
+  }
+  .tagline .highlight { color: var(--cyan); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(255, 215, 0, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .scroll-hint .arrow {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 1.2rem;
+    animation: bounceDown 1.5s ease-in-out infinite;
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+  @keyframes fadeSlideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── PAGE 2: MESSAGE ── */
+  .page-2 {
+    background: radial-gradient(ellipse at 50% 20%, rgba(0,50,100,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 80%, rgba(80,60,0,0.12) 0%, transparent 50%),
+                var(--bg-deep);
+  }
+
+  .header-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,212,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .message-block {
+    max-width: 560px;
+    text-align: center;
+    animation: fadeSlideUp 1.5s ease-out both;
+  }
+
+  .greeting {
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-weight: 700;
+    color: var(--gold);
+    margin: 16px 0 20px;
+  }
+
+  .msg-line {
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: var(--white-soft);
+    line-height: 1.8;
+  }
+  .msg-line.italic { font-style: italic; color: var(--saber-blue); }
+  .msg-line.bold { font-weight: 700; color: #fff; font-size: clamp(0.9rem, 2.2vw, 1.05rem); }
+  .msg-line.space { height: 10px; }
+
+  /* ── GIFT BOX ── */
+  .gift-box {
+    max-width: 520px;
+    width: 90%;
+    margin: 24px 0;
+    padding: 28px 24px 20px;
+    background: linear-gradient(180deg, rgba(10,14,30,0.85), rgba(20,25,50,0.9));
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 1.5s ease-out 0.3s both;
+  }
+  .gift-box::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(255,215,0,0.06);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .gift-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 50% 80%, rgba(255,200,0,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .gift-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-warm);
+    margin-bottom: 6px;
+  }
+
+  .gift-airplane {
+    margin: 4px 0 8px;
+    opacity: 0.6;
+  }
+
+  .gift-destination {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.4), 0 0 50px rgba(255,215,0,0.15);
+    margin: 4px 0;
+  }
+
+  .gift-with {
+    font-weight: 700;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0,212,255,0.3);
+    margin: 6px 0;
+  }
+
+  .gift-class {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 700;
+    color: var(--saber-green);
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 10px rgba(105,240,174,0.3);
+    margin: 10px 0 4px;
+  }
+
+  .gift-sub {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--white-dim);
+  }
+
+  /* ── DUBAI SKYLINE SVG ── */
+  .skyline-wrapper {
+    width: 100%;
+    max-width: 520px;
+    margin: -5px 0 10px;
+    position: relative;
+  }
+  .skyline-glow {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 80px;
+    background: radial-gradient(ellipse, rgba(255,200,0,0.15) 0%, transparent 70%);
+    filter: blur(20px);
+  }
+
+  /* ── QUOTE ── */
+  .divider-gold {
+    width: 200px;
+    max-width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+    margin: 14px auto;
+    position: relative;
+  }
+  .divider-gold .diamond {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(45deg);
+    width: 5px; height: 5px;
+    background: var(--gold);
+    box-shadow: 0 0 5px var(--gold);
+  }
+
+  .yoda-quote {
+    font-style: italic;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--saber-blue);
+    text-align: center;
+    margin-top: 8px;
+  }
+  .yoda-attr {
+    font-size: 0.75rem;
+    color: var(--white-dim);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .closing-happy {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 18px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+  }
+  .closing-force {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: #fff;
+    text-align: center;
+    margin-top: 8px;
+  }
+  .closing-sign {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(180, 195, 220, 0.7);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ── MINI SABER BOTTOM ── */
+  .mini-saber {
+    width: 4px;
+    height: 30px;
+    margin: 18px auto 0;
+    background: var(--saber-blue);
+    border-radius: 2px;
+    box-shadow: 0 0 6px var(--saber-blue), 0 0 15px rgba(79,195,247,0.3);
+    position: relative;
+  }
+  .mini-saber::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: -2px;
+    width: 8px; height: 10px;
+    background: linear-gradient(#888, #555);
+    border-radius: 1px;
+  }
+
+  /* Dubai skyline buildings */
+  .skyline-svg { width: 100%; height: auto; display: block; }
+</style>
+</head>
+<body>
+
+<!-- STARFIELD -->
+<div class="starfield" id="starfield"></div>
+
+<!-- ═══════════════ PAGE 1: COVER ═══════════════ -->
+<section class="page page-1">
+  <div class="corner tl"><div class="dot"></div></div>
+  <div class="corner tr"><div class="dot"></div></div>
+  <div class="corner bl"><div class="dot"></div></div>
+  <div class="corner br"><div class="dot"></div></div>
+
+  <div class="cover-glow glow-blue"></div>
+  <div class="cover-glow glow-green"></div>
+  <div class="cover-glow glow-gold"></div>
+
+  <div class="crawl-text">Vor langer Zeit, in einer Galaxis ganz, ganz nah ...</div>
+  <div class="divider"><div class="diamond"></div></div>
+
+  <div class="sabers-container">
+    <div class="big-number">30</div>
+    <div class="saber saber-left">
+      <div class="saber-blade"></div>
+      <div class="saber-hilt"></div>
+    </div>
+    <div class="saber saber-right">
+      <div class="saber-blade"></div>
+      <div class="saber-hilt"></div>
+    </div>
+  </div>
+
+  <div class="jahre">J A H R E</div>
+  <div class="divider" style="width:250px"><div class="diamond"></div></div>
+  <div class="jedi-name">JEDI RITTER VINCENT</div>
+  <div class="divider" style="width:250px"><div class="diamond"></div></div>
+
+  <div class="tagline">
+    Die Macht war schon immer stark in Dir.<br>
+    <span class="highlight">Heute feiert die ganze Galaxis mit Dir!</span>
+  </div>
+
+  <div class="scroll-hint">
+    Scrolle weiter, junger Padawan
+    <span class="arrow">&#8964;</span>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 2: MESSAGE ═══════════════ -->
+<section class="page page-2">
+  <div class="corner tl"><div class="dot"></div></div>
+  <div class="corner tr"><div class="dot"></div></div>
+  <div class="corner bl"><div class="dot"></div></div>
+  <div class="corner br"><div class="dot"></div></div>
+
+  <div class="header-badge">&#10022; JEDI-RATSBESCHLUSS &#10022;</div>
+  <div class="divider" style="width:220px"><div class="diamond"></div></div>
+
+  <div class="message-block">
+    <div class="greeting">Liebster Vincent,</div>
+
+    <p class="msg-line">30 Jahre ist es her, dass die Macht beschloss,<br>einen ganz besonderen Jedi in diese Galaxis zu senden.</p>
+    <div class="msg-line space"></div>
+    <p class="msg-line italic">Seit dem ersten Tag habe ich Dich als Jedi ausgebildet.<br>Heute kann ich voller Stolz sagen:</p>
+    <p class="msg-line bold">Die Ausbildung war ein voller Erfolg.</p>
+    <div class="msg-line space"></div>
+    <p class="msg-line">Du bist nicht nur mein Bruder &ndash;</p>
+    <p class="msg-line bold">Du bist mein st&auml;rkster Verb&uuml;ndeter in der Macht.</p>
+  </div>
+
+  <div class="divider-gold"><div class="diamond"></div></div>
+
+  <!-- GIFT BOX -->
+  <div class="gift-box">
+    <div class="gift-label">Dein Geschenk, es ist:</div>
+
+    <div class="gift-airplane">
+      <svg width="180" height="48" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Contrail -->
+        <line x1="5" y1="23" x2="60" y2="25" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+        <line x1="5" y1="27" x2="55" y2="27" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <!-- Fuselage -->
+        <path d="M60 22 L120 20 L155 18 L168 19 L175 22 L178 24 L175 26 L168 27 L155 28 L120 27 L60 26 Z" fill="rgba(255,255,255,0.7)"/>
+        <!-- Wings -->
+        <path d="M115 24 L135 24 L148 6 L138 5 L110 22 Z" fill="rgba(255,255,255,0.6)"/>
+        <path d="M115 24 L135 24 L148 42 L138 43 L110 26 Z" fill="rgba(255,255,255,0.6)"/>
+        <!-- Tail fin -->
+        <path d="M68 24 L62 10 L70 8 L80 11 L78 22 Z" fill="rgba(255,255,255,0.55)"/>
+        <!-- H-tail -->
+        <path d="M72 24 L82 24 L88 16 L78 15 Z" fill="rgba(255,255,255,0.45)"/>
+        <path d="M72 24 L82 24 L88 32 L78 33 Z" fill="rgba(255,255,255,0.45)"/>
+        <!-- Engines -->
+        <ellipse cx="128" cy="12" rx="6" ry="2.5" fill="rgba(200,200,200,0.5)"/>
+        <ellipse cx="128" cy="36" rx="6" ry="2.5" fill="rgba(200,200,200,0.5)"/>
+        <!-- Windows -->
+        <line x1="150" y1="22" x2="168" y2="20.5" stroke="rgba(79,195,247,0.4)" stroke-width="0.8"/>
+      </svg>
+    </div>
+
+    <div class="gift-destination">Eine Reise nach DUBAI</div>
+    <div class="gift-with">mit mir &ndash; Deinem Jedi-Meister!</div>
+    <div class="gift-class">&#10023; Inklusive Businessclass-Fl&uuml;ge &#10023;</div>
+    <div class="gift-sub">Denn ein Jedi reist standesgem&auml;&szlig;.</div>
+  </div>
+
+  <!-- DUBAI SKYLINE -->
+  <div class="skyline-wrapper">
+    <div class="skyline-glow"></div>
+    <svg class="skyline-svg" viewBox="0 0 520 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground line -->
+      <rect x="0" y="130" width="520" height="10" fill="url(#groundGrad)"/>
+      <defs>
+        <linearGradient id="groundGrad" x1="0" y1="130" x2="0" y2="140">
+          <stop offset="0%" stop-color="rgba(255,200,0,0.15)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <linearGradient id="buildGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,215,0,0.45)"/>
+          <stop offset="100%" stop-color="rgba(255,180,0,0.15)"/>
+        </linearGradient>
+        <linearGradient id="khalifaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(255,230,100,0.6)"/>
+          <stop offset="60%" stop-color="rgba(255,200,0,0.35)"/>
+          <stop offset="100%" stop-color="rgba(255,180,0,0.15)"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Far background buildings -->
+      <rect x="20" y="100" width="18" height="30" rx="1" fill="rgba(255,200,0,0.12)"/>
+      <rect x="45" y="90" width="14" height="40" rx="1" fill="rgba(255,200,0,0.14)"/>
+      <rect x="440" y="95" width="16" height="35" rx="1" fill="rgba(255,200,0,0.12)"/>
+      <rect x="470" y="88" width="20" height="42" rx="1" fill="rgba(255,200,0,0.14)"/>
+      <rect x="495" y="100" width="15" height="30" rx="1" fill="rgba(255,200,0,0.1)"/>
+
+      <!-- Burj Al Arab (left, sail shape) -->
+      <path d="M80 130 L80 55 Q82 30 95 20 L100 20 Q95 35 92 55 L88 130 Z" fill="url(#buildGrad)"/>
+      <!-- Helipad -->
+      <circle cx="92" cy="22" r="5" fill="none" stroke="rgba(255,230,100,0.4)" stroke-width="0.8"/>
+      <!-- Sail cross-hatching -->
+      <line x1="81" y1="50" x2="90" y2="50" stroke="rgba(255,230,100,0.15)" stroke-width="0.5"/>
+      <line x1="81" y1="65" x2="89" y2="65" stroke="rgba(255,230,100,0.15)" stroke-width="0.5"/>
+      <line x1="81" y1="80" x2="89" y2="80" stroke="rgba(255,230,100,0.15)" stroke-width="0.5"/>
+      <line x1="81" y1="95" x2="88" y2="95" stroke="rgba(255,230,100,0.15)" stroke-width="0.5"/>
+      <line x1="82" y1="110" x2="88" y2="110" stroke="rgba(255,230,100,0.15)" stroke-width="0.5"/>
+
+      <!-- Cayan Tower (twisted) -->
+      <g>
+        <rect x="120" y="115" width="10" height="15" rx="1" fill="rgba(255,200,0,0.2)" transform="rotate(0,125,130)"/>
+        <rect x="121" y="100" width="10" height="15" rx="1" fill="rgba(255,200,0,0.22)" transform="rotate(2,126,107)"/>
+        <rect x="122" y="85" width="10" height="15" rx="1" fill="rgba(255,200,0,0.24)" transform="rotate(5,127,92)"/>
+        <rect x="123" y="70" width="10" height="15" rx="1" fill="rgba(255,200,0,0.26)" transform="rotate(8,128,77)"/>
+        <rect x="124" y="58" width="10" height="12" rx="1" fill="rgba(255,200,0,0.28)" transform="rotate(10,129,64)"/>
+      </g>
+
+      <!-- Mid buildings cluster left -->
+      <rect x="145" y="75" width="12" height="55" rx="1" fill="rgba(255,200,0,0.2)"/>
+      <rect x="160" y="85" width="10" height="45" rx="1" fill="rgba(255,200,0,0.18)"/>
+      <rect x="175" y="70" width="14" height="60" rx="1" fill="rgba(255,200,0,0.22)"/>
+
+      <!-- ★ BURJ KHALIFA (center, dominant) ★ -->
+      <path d="M255 130 L252 80 L251 60 L250.5 40 L250 25 L249.5 12 L249 5 L248.5 0
+               L248 5 L247.5 12 L247 25 L246.5 40 L246 60 L245 80 L242 130 Z"
+            fill="url(#khalifaGrad)"/>
+      <!-- Setbacks -->
+      <rect x="240" y="75" width="17" height="1.2" rx="0.5" fill="rgba(255,240,150,0.4)"/>
+      <rect x="241" y="55" width="15" height="1.2" rx="0.5" fill="rgba(255,240,150,0.35)"/>
+      <rect x="243" y="38" width="11" height="1" rx="0.5" fill="rgba(255,240,150,0.3)"/>
+      <rect x="244" y="22" width="9" height="0.8" rx="0.4" fill="rgba(255,240,150,0.25)"/>
+      <!-- Antenna -->
+      <line x1="248.5" y1="0" x2="248.5" y2="-12" stroke="rgba(255,230,100,0.5)" stroke-width="0.6"/>
+      <!-- Window lights -->
+      <circle cx="248" cy="85" r="0.6" fill="rgba(255,250,200,0.5)"/>
+      <circle cx="249" cy="70" r="0.6" fill="rgba(255,250,200,0.4)"/>
+      <circle cx="248" cy="50" r="0.5" fill="rgba(255,250,200,0.35)"/>
+      <circle cx="248.5" cy="95" r="0.6" fill="rgba(255,250,200,0.45)"/>
+      <circle cx="247" cy="105" r="0.6" fill="rgba(255,250,200,0.4)"/>
+      <circle cx="249" cy="115" r="0.6" fill="rgba(255,250,200,0.35)"/>
+
+      <!-- Emirates Towers (right of center) -->
+      <path d="M295 130 L295 50 L300 35 L305 50 L305 130 Z" fill="rgba(255,200,0,0.28)"/>
+      <path d="M310 130 L310 60 L314 48 L318 60 L318 130 Z" fill="rgba(255,200,0,0.24)"/>
+      <!-- Window strip -->
+      <line x1="300" y1="45" x2="300" y2="125" stroke="rgba(255,240,180,0.15)" stroke-width="0.5"/>
+      <line x1="314" y1="55" x2="314" y2="125" stroke="rgba(255,240,180,0.12)" stroke-width="0.5"/>
+
+      <!-- Address Sky View (twin + bridge) -->
+      <rect x="340" y="55" width="10" height="75" rx="1" fill="rgba(255,200,0,0.25)"/>
+      <rect x="358" y="55" width="10" height="75" rx="1" fill="rgba(255,200,0,0.25)"/>
+      <rect x="340" y="70" width="28" height="6" rx="1" fill="rgba(255,200,0,0.2)"/>
+
+      <!-- Frame / Museum of the Future (torus shape, right) -->
+      <ellipse cx="405" cy="85" rx="16" ry="30" fill="none" stroke="rgba(255,215,0,0.3)" stroke-width="2"/>
+      <rect x="389" y="115" width="32" height="15" rx="1" fill="rgba(255,200,0,0.15)"/>
+
+      <!-- Right cluster -->
+      <rect x="195" y="90" width="10" height="40" rx="1" fill="rgba(255,200,0,0.16)"/>
+      <rect x="210" y="80" width="12" height="50" rx="1" fill="rgba(255,200,0,0.2)"/>
+      <rect x="225" y="100" width="8" height="30" rx="1" fill="rgba(255,200,0,0.14)"/>
+
+      <!-- Reflection shimmer on ground -->
+      <rect x="200" y="131" width="100" height="3" rx="1" fill="rgba(255,220,80,0.08)"/>
+    </svg>
+  </div>
+
+  <div class="divider" style="width:180px"><div class="diamond"></div></div>
+
+  <div class="yoda-quote">&bdquo;Tu es oder tu es nicht. Es gibt kein Versuchen.&ldquo;</div>
+  <div class="yoda-attr">&ndash; Meister Yoda</div>
+
+  <div class="closing-happy">Alles Gute zum 30. Geburtstag!</div>
+  <div class="closing-force">M&ouml;ge die Macht mit Dir sein &ndash; immer.</div>
+  <div class="closing-sign">In Liebe, Dein Jedi-Meister &amp; Bruder</div>
+
+  <div class="mini-saber"></div>
+</section>
+
+<script>
+// Generate starfield
+(function() {
+  const field = document.getElementById('starfield');
+  const count = 200;
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    const x = Math.random() * 100;
+    const y = Math.random() * 200; // 200vh for both pages
+    const dur = (Math.random() * 3 + 2).toFixed(1);
+    const minO = (Math.random() * 0.3 + 0.1).toFixed(2);
+    const maxO = (Math.random() * 0.5 + 0.4).toFixed(2);
+    const delay = (Math.random() * 4).toFixed(1);
+    star.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${x}%; top: ${y}vh;
+      --dur: ${dur}s; --min-o: ${minO}; --max-o: ${maxO};
+      animation-delay: ${delay}s;
+    `;
+    field.appendChild(star);
+  }
+})();
+</script>
+</body>
+</html>
